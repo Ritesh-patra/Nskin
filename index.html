@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinikally Clone - Responsive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            /* Sky blue gradient approximation */
+        }
+
+        /* Make header background white to match request */
+        header {
+            background-color: #ffffff;
+        }
+
+        /* Slightly scale brand images and add hover effect */
+        .brand-swiper .swiper-slide img {
+            transform: scale(1.05);
+            transition: transform 0.22s ease;
+        }
+
+        .brand-swiper .swiper-slide:hover img {
+            transform: scale(1.12);
+        }
+
+        /* Hide scrollbar for category section */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Hide default swiper arrows */
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            display: none !important;
+        }
+
+        /* Custom arrow styling */
+        .custom-swiper-btn {
+            color: #1B4332;
+            /* Forest Green */
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-swiper-btn:hover {
+            color: #D4AF37;
+            /* Gold */
+        }
+
+        /* Style the visible Swiper arrows with colored border and background */
+        .swiper-button-prev,
+        .swiper-button-next {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            border: 2px solid #8b5cf6;
+            /* purple */
+            color: #8b5cf6;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            z-index: 40;
+        }
+
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+            background: #8b5cf6;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* Adjust slider padding to make room for arrows */
+        .top-sellers-swiper {
+            padding-bottom: 20px;
+        }
+
+        .text-purple {
+            color: #c084fc;
+            /* Purple color for highlighting from image */
+        }
+
+        /* Style for accordion questions on hover to show underline or background */
+        .faq-item:hover .faq-question {
+            background-color: #222222;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800">
+
+
+    <header class="w-full bg-cream shadow-sm sticky top-0 z-40">
+
+        <div
+            class="md:hidden w-full bg-cream-dark border-b border-[#E8E3D8] px-2 py-2 text-center flex flex-col items-center text-[11px]">
+            <span class="text-forest font-medium"><i class="fas fa-video text-forest-light mr-1"></i>Get Derma Consult
+                NOW @ ₹499 <span class="line-through text-gray-400">₹249</span></span>
+            <span class="text-gold font-medium mt-0.5">⭐ ₹125 OFF above ₹2999! Use CLK125 ⭐</span>
+        </div>
+
+        <div
+            class="max-w-[1400px] mx-auto px-4 md:px-8 py-3 flex items-center justify-between border-b border-[#E8E3D8]">
+
+            <div class="md:hidden flex-1 flex justify-start">
+                <button id="mobile-menu-btn" class="text-forest text-xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="hidden md:flex flex-1 items-center justify-start space-x-3">
+                <i class="fas fa-video text-forest-light text-xl"></i>
+                <div class="flex flex-col text-[12px] font-semibold leading-snug">
+                    <span class="text-forest">Get Derma Consult NOW @ ₹499 <span
+                            class="line-through text-gray-400 font-medium">₹249</span></span>
+                    <span class="text-gold">⭐ ₹125 OFF above ₹2999! Use CLK125 ⭐</span>
+                </div>
+            </div>
+
+            <div
+                class="flex-1 flex justify-center text-3xl md:text-4xl font-serif text-forest font-bold tracking-tight">
+                Clinikally
+            </div>
+
+            <div class="flex-1 flex justify-end items-center space-x-6 text-[15px] font-medium text-forest">
+                <button class="hidden md:flex items-center hover:text-gold transition">
+                    <i class="far fa-user text-xl mr-2"></i> Login
+                </button>
+                <button class="flex items-center hover:text-gold transition relative pr-2">
+                    <i class="fas fa-shopping-bag text-xl md:mr-2"></i> <span class="hidden md:inline">Cart</span>
+                    <span
+                        class="absolute -top-1.5 right-0 bg-gold text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-sm">0</span>
+                </button>
+            </div>
+
+        </div>
+
+        <nav
+            class="hidden md:flex max-w-[1400px] mx-auto w-full py-3 justify-center gap-8 items-center text-[14px] font-semibold text-forest">
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">Brands <i
+                    class="fas fa-chevron-down text-[9px] ml-1.5 text-forest-light"></i></a>
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">Skin <i
+                    class="fas fa-chevron-down text-[9px] ml-1.5 text-forest-light"></i></a>
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">Hair <i
+                    class="fas fa-chevron-down text-[9px] ml-1.5 text-forest-light"></i></a>
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">Supplements <i
+                    class="fas fa-chevron-down text-[9px] ml-1.5 text-forest-light"></i></a>
+            <a href="#" class="hover:text-gold transition tracking-wide">Pediatric</a>
+            <a href="#" class="hover:text-gold transition tracking-wide">Shop All</a>
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">LUXE <span
+                    class="ml-2 bg-forest text-white text-[9px] px-1.5 py-0.5 rounded font-bold tracking-widest">NEW</span></a>
+            <a href="#" class="hover:text-gold transition tracking-wide">Treatment Finder</a>
+            <a href="#" class="flex items-center hover:text-gold transition tracking-wide">More <i
+                    class="fas fa-chevron-down text-[9px] ml-1.5 text-forest-light"></i></a>
+            <button class="ml-4 text-forest hover:text-gold transition"><i class="fas fa-search text-xl"></i></button>
+        </nav>
+
+    </header>
+
+    <div id="mobile-menu"
+        class="hidden md:hidden w-full bg-white border-b border-[#E8E3D8] py-4 px-6 shadow-md absolute z-50">
+        <div class="flex flex-col space-y-4 text-[14px] font-medium text-forest">
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Brands</a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Skin</a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Hair</a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Supplements</a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Pediatric</a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Shop All</a>
+            <a href="#" class="hover:text-gold transition flex items-center border-b border-cream-dark pb-2">LUXE <span
+                    class="ml-2 bg-forest text-white text-[10px] px-1.5 py-0.5 rounded font-bold tracking-wide">NEW</span></a>
+            <a href="#" class="hover:text-gold transition border-b border-cream-dark pb-2">Treatment Finder</a>
+            <a href="#" class="hover:text-gold transition flex items-center pt-2"><i
+                    class="far fa-user mr-2 text-forest-light"></i> Login</a>
+        </div>
+    </div>
+
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none">
+    </div>
+
+    <div id="mobile-sidebar"
+        class="fixed top-0 left-0 h-full w-[85%] max-w-[340px] bg-white z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col md:hidden text-forest">
+
+        <div class="px-6 py-5">
+            <button id="close-sidebar-btn"
+                class="text-forest hover:text-gold text-2xl font-light focus:outline-none transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 pb-6">
+
+            <!-- Top-level links (mirror desktop nav) -->
+            <div class="space-y-2 mb-4">
+                <a href="#" class="block py-2 hover:text-gold">Brands</a>
+                <a href="#" class="block py-2 hover:text-gold">Pediatric</a>
+                <a href="#" class="block py-2 hover:text-gold">Shop All</a>
+                <a href="#" class="block py-2 hover:text-gold">LUXE <span
+                        class="ml-2 bg-forest text-white text-[10px] px-1.5 py-0.5 rounded">NEW</span></a>
+                <a href="#" class="block py-2 hover:text-gold">Treatment Finder</a>
+                <a href="#" class="block py-2 hover:text-gold">More</a>
+                <hr class="border-t border-[#E8E3D8] mt-2 mb-3">
+            </div>
+
+            <div class="border-b border-[#E8E3D8] py-4">
+                <button
+                    class="accordion-btn w-full flex justify-between items-center text-lg font-semibold focus:outline-none hover:text-gold transition">
+                    Skin
+                    <i class="fas fa-plus text-gold text-sm transition-transform duration-200"></i>
+                </button>
+                <div class="accordion-content hidden mt-4 space-y-3 pl-2 text-[15px] text-forest-light">
+                    <a href="#" class="block hover:text-gold transition">Face Wash</a>
+                    <a href="#" class="block hover:text-gold transition">Serums</a>
+                    <a href="#" class="block hover:text-gold transition">Moisturizers</a>
+                </div>
+            </div>
+
+            <div class="border-b border-[#E8E3D8] py-4">
+                <button
+                    class="accordion-btn w-full flex justify-between items-center text-lg font-semibold focus:outline-none hover:text-gold transition">
+                    Hair
+                    <i class="fas fa-plus text-gold text-sm transition-transform duration-200"></i>
+                </button>
+                <div class="accordion-content hidden mt-4 space-y-3 pl-2 text-[15px] text-forest-light">
+                    <a href="#" class="block hover:text-gold transition">Shampoos</a>
+                    <a href="#" class="block hover:text-gold transition">Hair Oils</a>
+                </div>
+            </div>
+
+            <div class="border-b border-[#E8E3D8] py-4">
+                <button
+                    class="accordion-btn w-full flex justify-between items-center text-lg font-semibold focus:outline-none hover:text-gold transition">
+                    Supplements
+                    <i class="fas fa-plus text-gold text-sm transition-transform duration-200"></i>
+                </button>
+
+                <div class="accordion-content hidden mt-6">
+                    <div
+                        class="w-full bg-cream rounded-2xl p-4 mb-6 flex justify-center items-center shadow-sm border border-cream-dark">
+                        <img src="https://via.placeholder.com/280x160/FDFBF7/1B4332?text=Miduty+Products"
+                            alt="Supplements Banner" class="rounded-xl object-contain mix-blend-multiply w-full h-auto">
+                    </div>
+
+                    <h4 class="font-bold text-lg mb-4 tracking-wide text-forest">Shop by Type</h4>
+
+                    <ul class="space-y-4 text-[15px] font-medium text-forest-light">
+                        <li><a href="#" class="hover:text-gold transition block">Omega & Fish Oil</a></li>
+                        <li><a href="#" class="hover:text-gold transition block">Multivitamins</a></li>
+                        <li><a href="#" class="hover:text-gold transition block">Joint Care</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="p-6 border-t border-[#E8E3D8] bg-white">
+            <a href="#" class="flex items-center text-forest hover:text-gold transition text-lg font-medium">
+                <i class="far fa-user mr-4 text-xl"></i> Account
+            </a>
+        </div>
+    </div>
+
+    <div class="w-full relative h-[300px] flex items-center justify-center md:justify-end mt-8 md:mt-0">
+
+        <a href="your-link.html" class="block w-full h-full">
+            <img src="https://i.pinimg.com/736x/6f/77/18/6f7718bfbfc4a663f383f75405fa7bc7.jpg" alt="Banner"
+                class="w-full h-full object-cover rounded-xl">
+        </a>
+
+    </div>
+
+    <section class="max-w-7xl mx-auto w-full px-4 md:px-8 py-8 md:py-16">
+        <h2 class="text-lg md:text-2xl font-serif font-bold text-forest mb-6 md:mb-8 text-center md:text-left">Shop by
+            Category</h2>
+
+        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 md:gap-6">
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/1._Facewash_c53367d7-5f0b-451c-84c6-cf3f28b225bc.png?v=1768978665&width=600"
+                        alt="Face Wash"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Face
+                    Wash</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/2._Serum.png?v=1764585567&width=600"
+                        alt="Serums"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Serums</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/2._Serum.png?v=1764585567&width=600"
+                        alt="Moisturiser"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Moisturiser</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/4._Sunscreen.png?v=1764585608&width=600"
+                        alt="Sunscreen"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Sunscreen</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/6._Hair_Care.png?v=1764585675&width=600"
+                        alt="Hair Care"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Hair
+                    Care</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/7._Supplements.png?v=1764585736&width=600"
+                        alt="Supplements"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Supplements</span>
+            </div>
+
+            <div class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/10 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300">
+                    <img src="https://www.clinikally.com/cdn/shop/files/5._Luxe.png?v=1764585629&width=600" alt="Luxe"
+                        class="object-contain h-[80%] mix-blend-multiply">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Luxe</span>
+            </div>
+
+            <a href="daarma.html"  class="flex flex-col items-center cursor-pointer group">
+                <div
+                    class="w-full aspect-square bg-white border border-gold/30 rounded-xl flex items-center justify-center p-2 group-hover:shadow-md transition duration-300 relative">
+                    <img src="https://www.clinikally.com/cdn/shop/files/8._Book_Consult.png?v=1764585754&width=600"
+                        alt="Consult"
+                        class="object-contain h-[80%] mix-blend-multiply transition-transform group-hover:scale-105">
+                </div>
+                <span
+                    class="mt-2 text-[10px] md:text-[14px] font-semibold text-forest text-center leading-tight uppercase tracking-tighter md:tracking-wider">Consult</span>
+            </a>
+
+
+
+        </div>
+    </section>
+
+    <!-- top seller -->
+    <section class="max-w-[1400px] mx-auto px-4 md:px-12 py-10 relative">
+        <h2 class="text-3xl font-bold text-forest mb-5 pl-2">Top Sellers</h2>
+
+        <div class="relative">
+            <div class="swiper top-sellers-swiper px-4">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide !h-auto">
+                        <div
+                            class="flex flex-col h-full p-4 hover:shadow-lg transition-shadow duration-300 rounded-xl bg-white border border-transparent hover:border-cream-dark">
+                            <div class="h-48 w-full mb-4 flex items-center justify-center">
+                                <img src="https://i.pinimg.com/736x/c9/4f/b9/c94fb90fa43a5920b149fa112ce94551.jpg"
+                                    alt="Scalpe Shampoo" class="max-h-full object-contain mix-blend-multiply">
+                            </div>
+                            <h3 class="font-semibold text-forest text-[15px] leading-snug mb-2">Scalpe Plus Expert Anti
+                                Dandruff Shampoo</h3>
+                            <div class="flex items-center space-x-2 mb-2 text-xs">
+                                <div class="text-gold">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-500">( 410 Reviews )</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="text-forest font-bold">₹ 259.00</span>
+                                <span class="text-gray-400 line-through text-sm ml-1">₹ 335.00</span>
+                            </div>
+                            <div class="mt-auto w-full pt-4">
+                                <button
+                                    class="w-full py-2 border border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition duration-300 text-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !h-auto">
+                        <div
+                            class="flex flex-col h-full p-4 hover:shadow-lg transition-shadow duration-300 rounded-xl bg-white border border-transparent hover:border-cream-dark">
+                            <div class="h-48 w-full mb-4 flex items-center justify-center">
+                                <img src="https://i.pinimg.com/736x/7d/70/43/7d704372462576ece4b1d16ffa447bab.jpg"
+                                    alt="Acne UV Sunscreen" class="max-h-full object-contain mix-blend-multiply">
+                            </div>
+                            <h3 class="font-semibold text-forest text-[15px] leading-snug mb-2">IPCA Acne-UV Advanced
+                                Light Protection Silicone Sunscreen Gel SPF 50+ PA++++</h3>
+                            <div class="flex items-center space-x-2 mb-2 text-xs">
+                                <div class="text-gold">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500">( 222 Reviews )</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="text-forest font-bold">₹ 779.00</span>
+                                <span class="text-gray-400 line-through text-sm ml-1">₹ 975.00</span>
+                            </div>
+                            <div class="mt-auto w-full pt-4">
+                                <button
+                                    class="w-full py-2 border border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition duration-300 text-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !h-auto">
+                        <div
+                            class="flex flex-col h-full p-4 hover:shadow-lg transition-shadow duration-300 rounded-xl bg-white border border-transparent hover:border-cream-dark">
+                            <div class="h-48 w-full mb-4 flex items-center justify-center">
+                                <img src="https://i.pinimg.com/736x/0d/bb/14/0dbb144d255eca02259d5a01010314f8.jpg"
+                                    alt="Excela Moisturiser" class="max-h-full object-contain mix-blend-multiply">
+                            </div>
+                            <h3 class="font-semibold text-forest text-[15px] leading-snug mb-2">Excela Moisturiser for
+                                Oily & Acne Prone Skin</h3>
+                            <div class="flex items-center space-x-2 mb-2 text-xs">
+                                <div class="text-gold">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-500">( 272 Reviews )</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="text-forest font-bold">₹ 469.00</span>
+                                <span class="text-gray-400 line-through text-sm ml-1">₹ 555.00</span>
+                            </div>
+                            <div class="mt-auto w-full pt-4">
+                                <button
+                                    class="w-full py-2 border border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition duration-300 text-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !h-auto">
+                        <div
+                            class="flex flex-col h-full p-4 hover:shadow-lg transition-shadow duration-300 rounded-xl bg-white border border-transparent hover:border-cream-dark">
+                            <div class="h-48 w-full mb-4 flex items-center justify-center">
+                                <img src="https://i.pinimg.com/1200x/64/8e/27/648e27299bf242ccac4413969a3d7e6e.jpg"
+                                    alt="Brilante Serum" class="max-h-full object-contain mix-blend-multiply">
+                            </div>
+                            <h3 class="font-semibold text-forest text-[15px] leading-snug mb-2">Brilante Max Skin
+                                Brightening Serum</h3>
+                            <div class="flex items-center space-x-2 mb-2 text-xs">
+                                <div class="text-gold">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500">( 38 Reviews )</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="text-forest font-bold">₹ 519.00</span>
+                                <span class="text-gray-400 line-through text-sm ml-1">₹ 639.00</span>
+                            </div>
+                            <div class="mt-auto w-full pt-4">
+                                <button
+                                    class="w-full py-2 border border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition duration-300 text-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !h-auto">
+                        <div
+                            class="flex flex-col h-full p-4 hover:shadow-lg transition-shadow duration-300 rounded-xl bg-white border border-transparent hover:border-cream-dark">
+                            <div class="h-48 w-full mb-4 flex items-center justify-center">
+                                <img src="https://via.placeholder.com/150x200/f8f9fa/aaaaaa?text=Ethiglo"
+                                    alt="Ethiglo Face Wash" class="max-h-full object-contain mix-blend-multiply">
+                            </div>
+                            <h3 class="font-semibold text-forest text-[15px] leading-snug mb-2">Ethiglo Face Wash</h3>
+                            <div class="flex items-center space-x-2 mb-2 text-xs">
+                                <div class="text-gold">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="far fa-star"></i>
+                                </div>
+                                <span class="text-gray-500">( 219 Reviews )</span>
+                            </div>
+                            <div class="mb-4">
+                                <span class="text-forest font-bold">₹ 219.00</span>
+                                <span class="text-gray-400 line-through text-sm ml-1">₹ 260.00</span>
+                            </div>
+                            <div class="mt-auto w-full pt-4">
+                                <button
+                                    class="w-full py-2 border border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition duration-300 text-sm">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="swiper-button-prev custom-swiper-btn md:-left-6">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="swiper-button-next custom-swiper-btn md:-right-6">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-4 md:px-8 mt-8">
+
+        <div class="swiper hero-swiper rounded-3xl overflow-hidden shadow-2xl">
+            <div class="swiper-wrapper">
+
+                <!-- SLIDE 1 -->
+                <div class="swiper-slide relative">
+                    <div class="w-full h-[250px] md:h-[400px] relative">
+
+                        <!-- BACKGROUND IMAGE -->
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348"
+                            class="absolute inset-0 w-full h-full object-cover">
+
+                        <!-- DARK OVERLAY -->
+                        <div class="absolute inset-0 bg-black/40"></div>
+
+                        <!-- CONTENT -->
+                        <div class="relative z-10 h-full flex items-center px-6 md:px-16">
+                            <div class="max-w-xl text-white">
+                                <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-3">
+                                    High-performance<br>sun protection
+                                </h2>
+                                <p class="text-lg md:text-xl mb-6 text-gray-200">
+                                    Effective, every single day.
+                                </p>
+                                <a href="#"
+                                    class="bg-[#D4AF37] hover:bg-[#B5952F] text-white px-6 py-3 rounded-full font-semibold shadow-lg transition">
+                                    Shop Now
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="swiper-slide relative">
+                    <div class="w-full h-[250px] md:h-[400px] relative">
+
+                        <!-- BACKGROUND IMAGE -->
+                        <img src="https://i.pinimg.com/736x/4d/88/0f/4d880f04632857415267f5025fcaf33f.jpg"
+                            class="absolute inset-0 w-full h-full object-cover">
+
+                        <!-- OVERLAY -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+
+                        <!-- CONTENT -->
+                        <div class="relative z-10 h-full flex items-center px-6 md:px-16">
+                            <div class="max-w-xl text-white">
+                                <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-3">
+                                    Premium skincare<br>for glowing skin
+                                </h2>
+                                <p class="text-lg md:text-xl mb-6 text-gray-200">
+                                    Dermatologist recommended care
+                                </p>
+                                <a href="#"
+                                    class="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition">
+                                    Explore Products
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="flex items-center justify-center gap-4 mt-5 text-[#1B4332]">
+            <button
+                class="hero-prev w-10 h-10 rounded-full bg-white shadow hover:bg-[#D4AF37] hover:text-white transition flex items-center justify-center">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="hero-pagination flex items-center gap-2"></div>
+
+            <button
+                class="hero-next w-10 h-10 rounded-full bg-white shadow hover:bg-[#D4AF37] hover:text-white transition flex items-center justify-center">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+    </section>
+
+    <section
+        class="max-w-[1400px] mx-auto px-4 md:px-8 mt-16 mb-16 bg-white py-10 rounded-2xl shadow-sm border border-[#F5F0E6]">
+        <h3 class="text-2xl font-bold text-[#1B4332] mb-8 px-4">Shop by Brand</h3>
+
+        <div class="relative px-6">
+            <div class="swiper brand-swiper">
+                <div class="swiper-wrapper py-2">
+
+                    <div class="swiper-slide !w-[160px]">
+                        <div
+                            class="bg-white h-[80px] rounded-xl border border-[#E8E3D8] hover:border-[#D4AF37] hover:shadow-md transition duration-300 flex items-center justify-center p-4 cursor-pointer">
+                            <img src="https://www.clinikally.com/cdn/shop/files/Minimalist_b05ee061-8e9e-4885-93a2-5726bf7f80f8.jpg?v=1763740571&width=600"
+                                alt="cover" class="max-w-full max-h-full object-contain">
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[160px]">
+                        <div
+                            class="bg-white h-[80px] rounded-xl border border-[#E8E3D8] hover:border-[#D4AF37] hover:shadow-md transition duration-300 flex items-center justify-center p-4 cursor-pointer">
+                            <img src="https://www.clinikally.com/cdn/shop/files/Cetaphil_a4e5a2e4-6877-4146-95a8-966c5e6263b1.jpg?v=1763740910&width=600"
+                                alt="Brandcover
+                                class=" max-w-full max-h-full object-contain">
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[160px]">
+                        <div
+                            class="bg-white h-[80px] rounded-xl border border-[#E8E3D8] hover:border-[#D4AF37] hover:shadow-md transition duration-300 flex items-center justify-center p-4 cursor-pointer">
+                            <img src="https://www.clinikally.com/cdn/shop/files/Sesderma_5ae1614b-883a-4fe2-8702-95644e36f995.jpg?v=1763741270&width=600"
+                                alt="Brandcover
+                                class=" max-w-full max-h-full object-contain">
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[160px]">
+                        <div
+                            class="bg-white h-[80px] rounded-xl border border-[#E8E3D8] hover:border-[#D4AF37] hover:shadow-md transition duration-300 flex items-center justify-center p-4 cursor-pointer">
+                            <img src="https://www.clinikally.com/cdn/shop/files/Scalpe_c7a08144-3965-4d7c-9c45-050bf71314c6.jpg?v=1763741291&width=600"
+                                alt="Brand" class="max-w-full max-h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[160px]">
+                        <div
+                            class="bg-white h-[80px] rounded-xl border border-[#E8E3D8] hover:border-[#D4AF37] hover:shadow-md transition duration-300 flex items-center justify-center p-4 cursor-pointer">
+                            <img src="https://www.clinikally.com/cdn/shop/files/Asaya.jpg?v=1767864572&width=600"
+                                alt="Brand" class="max-w-full max-h-full object-cover">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    class="swiper-scrollbar brand-scrollbar mt-5 relative !h-[3px] !bg-[#F5F0E6] !w-[200px] !mx-auto rounded-full">
+                </div>
+            </div>
+
+            <button
+                class="brand-prev absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 bg-white border border-[#E8E3D8] rounded-full flex items-center justify-center text-[#1B4332] hover:text-[#D4AF37] hover:border-[#D4AF37] shadow-sm z-10 transition">
+                <i class="fas fa-chevron-left text-xs"></i>
+            </button>
+            <button
+                class="brand-next absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 bg-white border border-[#E8E3D8] rounded-full flex items-center justify-center text-[#1B4332] hover:text-[#D4AF37] hover:border-[#D4AF37] shadow-sm z-10 transition">
+                <i class="fas fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </section>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <section class="py-24 bg-[#FAFAFA] font-['Inter'] text-[#2D2D2D]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+
+                <div class="w-full lg:w-1/2">
+                    <div
+                        class="relative aspect-square rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white">
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1000"
+                            alt="Premium Skin Serum" class="w-full h-full object-cover">
+                        <div
+                            class="absolute top-6 left-6 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-sm">
+                            <span
+                                class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8E7F7F]">Dermatologist
+                                Tested</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2">
+                    <h2 class="font-['Playfair_Display'] text-4xl md:text-6xl text-[#1A1A1A] leading-tight mb-6">
+                        Reveal your skin’s <br>
+                        <span class="italic font-normal text-[#D4A373]">natural luminosity.</span>
+                    </h2>
+
+                    <div class="space-y-6 text-[#555555] leading-relaxed text-lg font-light">
+                        <p>
+                            Our signature formula works at a cellular level to restore moisture and repair the skin
+                            barrier. Science-backed ingredients meet the elegance of ritualistic beauty.
+                        </p>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#D4A373]"></span>
+                                <span>Hyaluronic Acid for 24h hydration</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#D4A373]"></span>
+                                <span>Vitamin C for instant brightening</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#D4A373]"></span>
+                                <span>Paraben-free & Vegan formula</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-10">
+                        <button
+                            class="bg-[#1A1A1A] text-white px-10 py-4 rounded-full font-semibold tracking-wide hover:bg-[#D4A373] transition-all duration-500 shadow-xl shadow-black/5">
+                            Experience the Glow
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full bg-[#F5F0E6] py-16 relative overflow-hidden border-t border-b border-[#E8E3D8]">
+        <div class="absolute inset-0 opacity-[0.05] pointer-events-none"
+            style="background-image: radial-gradient(#1B4332 2px, transparent 2px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-[1400px] mx-auto px-4 md:px-8 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#1B4332] text-center mb-12 tracking-tight">Don’t just take
+                our word, take theirs.</h2>
+
+            <div class="swiper testimonial-swiper pb-12">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide !w-[320px] md:!w-[480px]">
+                        <div
+                            class="bg-white rounded-2xl border border-[#1B4332] p-5 md:p-6 flex flex-col md:flex-row gap-6 h-full shadow-sm hover:shadow-md transition">
+                            <div class="relative shrink-0 w-20 h-20 md:w-24 md:h-24 mx-auto md:mx-0">
+                                <div
+                                    class="absolute -bottom-2 -right-2 w-full h-full border-b-4 border-r-4 border-dotted border-[#D4AF37] rounded-xl">
+                                </div>
+                                <img src="https://i.pinimg.com/736x/3e/b3/a7/3eb3a75ccccb43adef9905adcce07100.jpg"
+                                    class="w-full h-full object-cover rounded-xl relative z-10 border border-[#E8E3D8]"
+                                    alt="Arun Singh">
+                            </div>
+                            <div class="flex flex-col flex-1">
+                                <div
+                                    class="flex text-[#D4AF37] text-xs md:text-sm mb-3 justify-center md:justify-start">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-[#2D6A4F] text-sm leading-relaxed mb-4 flex-1 text-center md:text-left">
+                                    "I think Clinikally is really bringing a new kind of innovation to India. My parents
+                                    have never used telemedicine before but they absolutely love the Video Consult
+                                    option! The experience is super easy, ultra smooth, and extremely useful for their
+                                    skincare."
+                                </p>
+                                <div class="text-center md:text-left">
+                                    <h4 class="font-bold text-[#1B4332]">Arun Singh</h4>
+                                    <p class="text-xs text-[#2D6A4F] opacity-70 mt-0.5">Chandigarh</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[320px] md:!w-[480px]">
+                        <div
+                            class="bg-white rounded-2xl border border-[#1B4332] p-5 md:p-6 flex flex-col md:flex-row gap-6 h-full shadow-sm hover:shadow-md transition">
+                            <div class="relative shrink-0 w-20 h-20 md:w-24 md:h-24 mx-auto md:mx-0">
+                                <div
+                                    class="absolute -bottom-2 -right-2 w-full h-full border-b-4 border-r-4 border-dotted border-[#D4AF37] rounded-xl">
+                                </div>
+                                <img src="https://i.pinimg.com/1200x/d7/ba/7a/d7ba7ab9c583a0fa5e78e2035a2a2587.jpg"
+                                    class="w-full h-full object-cover rounded-xl relative z-10 border border-[#E8E3D8]"
+                                    alt="Basil Matthew">
+                            </div>
+                            <div class="flex flex-col flex-1">
+                                <div
+                                    class="flex text-[#D4AF37] text-xs md:text-sm mb-3 justify-center md:justify-start">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-[#2D6A4F] text-sm leading-relaxed mb-4 flex-1 text-center md:text-left">
+                                    "My entire family has been super into skincare products since a long time, but never
+                                    have we ever seen such fast results with ZERO side effects. I feel like my family is
+                                    safer now, I think I'm going to replace my skincare routine with Clinikally's
+                                    Rx-grade products."
+                                </p>
+                                <div class="text-center md:text-left">
+                                    <h4 class="font-bold text-[#1B4332]">Basil Matthew</h4>
+                                    <p class="text-xs text-[#2D6A4F] opacity-70 mt-0.5">Kerala</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide !w-[320px] md:!w-[480px]">
+                        <div
+                            class="bg-white rounded-2xl border border-[#1B4332] p-5 md:p-6 flex flex-col md:flex-row gap-6 h-full shadow-sm hover:shadow-md transition">
+                            <div class="relative shrink-0 w-20 h-20 md:w-24 md:h-24 mx-auto md:mx-0">
+                                <div
+                                    class="absolute -bottom-2 -right-2 w-full h-full border-b-4 border-r-4 border-dotted border-[#D4AF37] rounded-xl">
+                                </div>
+                                <img src="https://i.pinimg.com/736x/42/27/2b/42272bb7560299c11b8e677b9a6e4dcb.jpg"
+                                    class="w-full h-full object-cover rounded-xl relative z-10 border border-[#E8E3D8]"
+                                    alt="Madeeha">
+                            </div>
+                            <div class="flex flex-col flex-1">
+                                <div
+                                    class="flex text-[#D4AF37] text-xs md:text-sm mb-3 justify-center md:justify-start">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-[#2D6A4F] text-sm leading-relaxed mb-4 flex-1 text-center md:text-left">
+                                    "Clinikally is completely changing the game. Being able to consult with top
+                                    dermatologists and getting prescription products delivered at home is amazing. Best
+                                    experience ever!"
+                                </p>
+                                <div class="text-center md:text-left">
+                                    <h4 class="font-bold text-[#1B4332]">Priya Ali</h4>
+                                    <p class="text-xs text-[#2D6A4F] opacity-70 mt-0.5">Srinagar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    class="swiper-scrollbar testimonial-scrollbar mt-4 relative !h-[4px] !bg-[#E8E3D8] !w-[150px] !mx-auto rounded-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="p-8 md:p-16 flex flex-col md:flex-row items-center gap-16 
+bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#020617] text-white rounded-3xl shadow-2xl">
+
+        <!-- IMAGE -->
+        <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+            <img src="https://i.pinimg.com/1200x/4c/fc/7f/4cfc7f402a74f4e873f04a24396ba89d.jpg"
+                class="max-w-xs md:max-w-sm h-auto object-contain drop-shadow-2xl">
+        </div>
+
+        <!-- CONTENT -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6 text-center md:text-left">
+
+            <h2 class="text-3xl md:text-5xl font-bold leading-tight">
+                India's one-stop
+                <span class="text-[#a855f7]">dermatology destination.</span>
+            </h2>
+
+            <!-- FAQ -->
+            <div class="space-y-2">
+
+                <!-- ITEM -->
+                <div
+                    class="faq-item border border-white/10 rounded-xl bg-white/5 backdrop-blur-md hover:bg-white/10 transition duration-300">
+                    <button
+                        class="faq-question w-full py-4 px-4 flex justify-between items-center text-lg md:text-xl font-medium">
+                        <span>How does Clinically work?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden text-gray-300 text-sm md:text-base px-4">
+                        <p class="py-3">
+                            Here goes the answer on how it works, perhaps about the consultations, the formulations, and
+                            science behind the products.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div
+                    class="faq-item border border-white/10 rounded-xl bg-white/5 backdrop-blur-md hover:bg-white/10 transition duration-300">
+                    <button
+                        class="faq-question w-full py-4 px-4 flex justify-between items-center text-lg md:text-xl font-medium">
+                        <span>Why is skin & hair care important?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden text-gray-300 text-sm md:text-base px-4">
+                        <p class="py-3">
+                            Skin and hair care are vital for maintaining overall health and protection. Proper care
+                            prevents damage and boosts confidence.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div
+                    class="faq-item border border-white/10 rounded-xl bg-white/5 backdrop-blur-md hover:bg-white/10 transition duration-300">
+                    <button
+                        class="faq-question w-full py-4 px-4 flex justify-between items-center text-lg md:text-xl font-medium">
+                        <span>How do skincare products help?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden text-gray-300 text-sm md:text-base px-4">
+                        <p class="py-3">
+                            Skincare products provide hydration, protection, and help treat issues like acne and
+                            pigmentation.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="text-center mt-10 md:mt-16">
+                <p class="text-xs uppercase tracking-widest text-gray-400 font-semibold">
+                    OUR ASSURANCE:
+                    <span class="text-white">ALL OUR PRODUCTS ARE OF TOP GRADE QUALITY</span>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentNode;
+                const faqAnswer = faqItem.querySelector('.faq-answer');
+                const icon = button.querySelector('span:last-child');
+
+                // Close all other open accordion items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem && item.classList.contains('active')) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                        item.querySelector('span:last-child').innerText = '+';
+                    }
+                });
+
+                // Toggle active class on current item
+                faqItem.classList.toggle('active');
+
+                if (faqItem.classList.contains('active')) {
+                    // Open and show text, update icon to minus
+                    faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+                    icon.innerText = '-';
+                } else {
+                    // Close and hide text, update icon back to plus
+                    faqAnswer.style.maxHeight = '0';
+                    icon.innerText = '+';
+                }
+            });
+        });
+    </script>
+
+    <section class="w-full bg-[#F4F9FF] border-b border-[#E3EEF9] font-['Inter']">
+        <div class="max-w-[1400px] mx-auto px-4 py-12">
+            <div class="flex flex-wrap justify-center md:justify-between items-center gap-y-10 md:gap-y-0">
+
+                <div
+                    class="flex items-center justify-center md:justify-start gap-5 w-full sm:w-[48%] md:w-1/4 px-4 md:px-8 md:border-r border-[#D0E0F0] last:border-0">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-[#0052CC] flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-hand-holding-dollar text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#172B4D] text-[15px] tracking-tight">COD Available</h4>
+                        <p class="text-xs text-[#5E6C84] mt-0.5 font-medium">Pan-India Service</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center justify-center md:justify-start gap-5 w-full sm:w-[48%] md:w-1/4 px-4 md:px-8 md:border-r border-[#D0E0F0] last:border-0">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-[#0052CC] flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-truck-fast text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#172B4D] text-[15px] tracking-tight">Free Delivery</h4>
+                        <p class="text-xs text-[#5E6C84] mt-0.5 font-medium">On orders above ₹599</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center justify-center md:justify-start gap-5 w-full sm:w-[48%] md:w-1/4 px-4 md:px-8 md:border-r border-[#D0E0F0] last:border-0">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-[#0052CC] flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-certificate text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#172B4D] text-[15px] tracking-tight">100% Authentic</h4>
+                        <p class="text-xs text-[#5E6C84] mt-0.5 font-medium">Verified Products</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center justify-center md:justify-start gap-5 w-full sm:w-[48%] md:w-1/4 px-4 md:px-8 last:border-0">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-[#0052CC] flex items-center justify-center text-white shrink-0 shadow-lg shadow-blue-200">
+                        <i class="fas fa-user-md text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#172B4D] text-[15px] tracking-tight">Expert Verified</h4>
+                        <p class="text-xs text-[#5E6C84] mt-0.5 font-medium">Derma Recommended</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-[#0B0F19] text-gray-300 pt-10 pb-12 relative overflow-hidden border-t border-white/10">
+
+        <!-- glow effect -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-[#D4AF37]/10 blur-[100px] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <!-- TOP -->
+            <div
+                class="flex flex-col md:flex-row justify-between items-center border-b border-white/10 pb-5 mb-10 gap-3">
+
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <img src="images/logo.png" class="h-16 w-auto mb-3 brightness-110">
+                    <p class="text-[11px] uppercase tracking-[0.4em] text-[#D4AF37] font-semibold">
+                        Elite Skin & Hair Clinic
+                    </p>
+                </div>
+
+                <!-- SOCIAL -->
+                <div class="flex space-x-5">
+                    <a href="#"
+                        class="w-12 h-12 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-all duration-300 shadow-lg hover:scale-110">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#"
+                        class="w-12 h-12 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-all duration-300 shadow-lg hover:scale-110">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LINKS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-10">
+
+                <!-- COLUMN -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D4AF37] mb-6">Skin Science</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Chemical Peels</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Laser Hair Removal</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Hydra Facial</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Anti-Aging</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D4AF37] mb-6">Hair Care</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">PRP Therapy</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Hair Transplant</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Scalp Treatments</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Hair Loss</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D4AF37] mb-6">The Clinic</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Expert Doctors</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Gallery</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D4AF37] mb-6">Support</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Book Online</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-[#D4AF37] transition">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- NEWSLETTER -->
+                <div class="col-span-2 lg:col-span-1">
+                    <h4 class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D4AF37] mb-6">Elite Updates</h4>
+                    <p class="text-xs text-gray-400 mb-5">
+                        Join for latest skincare updates & offers.
+                    </p>
+
+                    <form class="relative">
+                        <input type="email" placeholder="Email address"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-4 pr-12 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]">
+
+                        <button
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-[#D4AF37] text-black rounded-lg flex items-center justify-center hover:bg-[#b8952d] transition">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/10">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-4 md:mb-0">
+                    © 2026 NSKIN Elite Clinic
+                </p>
+
+                <div class="flex items-center space-x-6">
+                    <span class="text-[10px] text-[#D4AF37] cursor-pointer hover:underline">Quality</span>
+                    <span class="text-[10px] text-[#D4AF37] cursor-pointer hover:underline">Sitemap</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
